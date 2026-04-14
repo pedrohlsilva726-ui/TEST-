@@ -1,0 +1,123 @@
+import { useNavigate } from 'react-router-dom';
+import { Bike, Users, Clock, Shield, MapPin } from 'lucide-react';
+
+export default function LandingPage() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-white font-body" data-testid="landing-page">
+      {/* ===== HERO SECTION - Full Screen ===== */}
+      <div className="relative min-h-screen flex flex-col">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: 'url(https://images.unsplash.com/photo-1699463702633-b34c9860ae1a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHxtb3RvcmJpa2UlMjByaWRlJTIwY2l0eSUyMHR3byUyMHBlb3BsZXxlbnwwfHx8fDE3NzYxODkzNjF8MA&ixlib=rb-4.1.0&q=85&w=1920)'
+          }}
+        >
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+
+        {/* Header */}
+        <header className="relative z-10 flex items-center justify-between px-6 lg:px-12 py-5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 bg-[#FF6B00] rounded-xl flex items-center justify-center">
+              <Bike className="w-6 h-6 text-white" />
+            </div>
+            <span className="font-heading font-extrabold text-xl text-white tracking-tight uppercase">Vai de Moto</span>
+          </div>
+          <button
+            data-testid="header-login-button"
+            onClick={() => navigate('/login')}
+            className="text-sm font-semibold text-white/90 hover:text-white transition-colors px-4 py-2"
+          >
+            Entrar
+          </button>
+        </header>
+
+        {/* Hero Content - Centered */}
+        <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center">
+          <div className="max-w-2xl mx-auto animate-fade-in-up">
+            <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-7xl text-white tracking-tight leading-none mb-2 uppercase">
+              Chegue Rapido.
+            </h1>
+            <h2 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-7xl text-[#FF6B00] tracking-tight leading-none mb-8 uppercase">
+              Chegue de Moto.
+            </h2>
+            <p className="text-base sm:text-lg text-white/80 mb-12 max-w-lg mx-auto font-body">
+              A forma mais rapida e segura de se locomover pela cidade.
+              <br />Mototaxi na palma da sua mao.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-col items-center gap-4 max-w-md mx-auto">
+              <button
+                data-testid="cta-client"
+                onClick={() => navigate('/register?type=client')}
+                className="w-full group flex items-center justify-center gap-3 bg-[#FF6B00] text-white px-8 py-5 rounded-xl font-heading font-bold text-base uppercase tracking-wider shadow-lg shadow-[#FF6B00]/30 hover:bg-[#E65A00] active:scale-[0.98] transition-all"
+              >
+                <Users className="w-5 h-5" />
+                Sou Passageiro
+              </button>
+
+              <button
+                data-testid="cta-driver"
+                onClick={() => navigate('/register?type=driver')}
+                className="w-full group flex items-center justify-center gap-3 bg-transparent text-white border-2 border-white/60 px-8 py-5 rounded-xl font-heading font-bold text-base uppercase tracking-wider hover:border-white hover:bg-white/10 active:scale-[0.98] transition-all"
+              >
+                <Bike className="w-5 h-5" />
+                Sou Motoboy
+              </button>
+            </div>
+
+            {/* Login link */}
+            <p className="mt-8 text-sm text-white/60">
+              Ja tem conta?{' '}
+              <button
+                data-testid="hero-login-link"
+                onClick={() => navigate('/login')}
+                className="text-[#FF6B00] font-semibold hover:underline"
+              >
+                Faca login
+              </button>
+            </p>
+          </div>
+        </main>
+      </div>
+
+      {/* ===== BENEFITS SECTION ===== */}
+      <section className="bg-white py-16 px-6" data-testid="benefits-section">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+          <div className="flex flex-col items-center animate-fade-in-up">
+            <div className="w-16 h-16 bg-[#FFF0E5] rounded-2xl flex items-center justify-center mb-5">
+              <Clock className="w-8 h-8 text-[#FF6B00]" />
+            </div>
+            <h3 className="font-heading font-bold text-lg text-[#0A0A0A] uppercase tracking-wider mb-2">Rapido</h3>
+            <p className="text-sm text-[#6B7280] max-w-xs">Chegue ao seu destino em minutos</p>
+          </div>
+
+          <div className="flex flex-col items-center animate-fade-in-up animate-delay-100">
+            <div className="w-16 h-16 bg-[#FFF0E5] rounded-2xl flex items-center justify-center mb-5">
+              <Shield className="w-8 h-8 text-[#FF6B00]" />
+            </div>
+            <h3 className="font-heading font-bold text-lg text-[#0A0A0A] uppercase tracking-wider mb-2">Seguro</h3>
+            <p className="text-sm text-[#6B7280] max-w-xs">Motoristas verificados e capacete incluso</p>
+          </div>
+
+          <div className="flex flex-col items-center animate-fade-in-up animate-delay-200">
+            <div className="w-16 h-16 bg-[#FFF0E5] rounded-2xl flex items-center justify-center mb-5">
+              <MapPin className="w-8 h-8 text-[#FF6B00]" />
+            </div>
+            <h3 className="font-heading font-bold text-lg text-[#0A0A0A] uppercase tracking-wider mb-2">Rastreavel</h3>
+            <p className="text-sm text-[#6B7280] max-w-xs">Acompanhe sua corrida em tempo real</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#F9FAFB] py-6 px-6 text-center text-sm text-[#6B7280] border-t border-gray-200">
+        Vai de Moto &copy; {new Date().getFullYear()} &mdash; Todos os direitos reservados
+      </footer>
+    </div>
+  );
+}
